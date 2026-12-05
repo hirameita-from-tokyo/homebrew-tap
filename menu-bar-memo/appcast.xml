@@ -3,12 +3,12 @@
     <channel>
         <title>MenuBarMemo</title>
         <item>
-            <title>0.0.1</title>
-            <pubDate>Sat, 05 Dec 2026 20:03:34 +0900</pubDate>
-            <sparkle:version>1</sparkle:version>
-            <sparkle:shortVersionString>0.0.1</sparkle:shortVersionString>
+            <title>0.0.2</title>
+            <pubDate>Sat, 05 Dec 2026 20:40:36 +0900</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>0.0.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/hirameita-from-tokyo/homebrew-tap/releases/download/menu-bar-memo/MenuBarMemo-0.0.1.dmg" length="1518471" type="application/octet-stream" sparkle:edSignature="H1qA/otGV2qtSBRs5SiTkFSX1nz5NCAB6vlhWXwFIYuJgYp2FW+rDcIyC4KlQoMgWAg8SwBONweeptPEBfKpCQ=="/>
+            <enclosure url="https://github.com/hirameita-from-tokyo/homebrew-tap/releases/download/menu-bar-memo/MenuBarMemo-0.0.2.dmg" length="1609209" type="application/octet-stream" sparkle:edSignature="PbNWGvnDjPVkE1QYkNevR++f1JkHnYh68NRhzaxvQ4tpRD75ZFVX4JSI7f5bvsyEnKOHCLnb2Ro4AtRSigILCw=="/>
         </item>
     </channel>
 </rss>
