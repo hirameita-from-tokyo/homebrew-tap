@@ -1,10 +1,10 @@
-# メニューバーメモの Homebrew の入れ口（Cask）のひな形。release.sh が 0.0.5・404b6e43fdf49347f117f5e234270bbd38560f1e132cc84336908471022b80d6 を埋めて
+# メニューバーメモの Homebrew の入れ口（Cask）のひな形。release.sh が 0.0.6・65ae37c38ba7ec3ffc0e82b3b26552f6d58bd2fdc4d5827f9e3290ebe566292f を埋めて
 # 公開のリポジトリ hirameita-from-tokyo/homebrew-tap の Casks/ に置く。
 # 入れ方：brew install --cask hirameita-from-tokyo/tap/menu-bar-memo
 # https://docs.brew.sh/Cask-Cookbook
 cask "menu-bar-memo" do
-  version "0.0.5"
-  sha256 "404b6e43fdf49347f117f5e234270bbd38560f1e132cc84336908471022b80d6"
+  version "0.0.6"
+  sha256 "65ae37c38ba7ec3ffc0e82b3b26552f6d58bd2fdc4d5827f9e3290ebe566292f"
 
   url "https://github.com/hirameita-from-tokyo/homebrew-tap/releases/download/menu-bar-memo/MenuBarMemo-#{version}.dmg"
   name "メニューバーメモ"
