@@ -1,4 +1,6 @@
 # homebrew-tap
+
+**ホームページの表示**：載せない（事業ではない：Mac のアプリを Homebrew で入れる入れ口）
 ひらめいたフロムTOKYO の Mac アプリを Homebrew で入れる入れ口
 
 ## 公開ドメイン
