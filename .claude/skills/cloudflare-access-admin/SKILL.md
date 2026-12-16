@@ -104,6 +104,36 @@ export const isAdmin = async (request: Request, env: AccessEnv) => {
 };
 ```
 
+## 3.5 管理者の黒い帯を出す（管理者ページのあるアプリ・サイトだけ）
+
+- `isAdmin` が true のときだけ、どのページでも上の帯のさらに上に入れる。ログインしていない人の HTML・画面には入れない。
+- 中身：「管理者」・メールアドレス（JWT の `email`）・管理者のページへのリンク・ログアウト（`/cdn-cgi/access/logout`）。今開いている管理者のページは白い札（`is-current`）。ログアウトは赤くし、左の項目との間を広く空ける（`admin-bar-logout`）。
+- 見本：hirameita-from-tokyo/hirameita-from-tokyo-home の `src/admin.js` の `adminBar` と `public/styles.css` の `.admin-bar`（HTMLRewriter で `header` の先頭に入れている）。
+
+```html
+<div class="admin-bar"><div class="admin-bar-inner">
+  <span class="admin-bar-label">管理者</span>
+  <span class="admin-bar-email">（メールアドレス）</span>
+  <a href="/admin" class="is-current" aria-current="page">管理</a>
+  <a href="/cdn-cgi/access/logout" class="admin-bar-logout">ログアウト</a>
+</div></div>
+```
+
+```css
+/* 色は段階の変数だけを使う（例：--color-ink が一番濃い文字の色、--color-surface が面の色） */
+.admin-bar { background: var(--color-ink); color: var(--color-surface); }
+.admin-bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 16px; padding: 6px 16px; }
+.admin-bar-label { margin-right: auto; font-weight: 900; letter-spacing: 0.1em; }
+.admin-bar a { color: inherit; font-weight: 700; }
+.admin-bar a.admin-bar-logout { color: var(--color-red); margin-left: 16px; } /* ログアウトは赤く、左との間を広く。赤は暗い地で読める明るさの段階を使う */
+.admin-bar a.is-current { padding: 1px 10px; background: var(--color-surface); color: var(--color-ink); text-decoration: none; border-radius: 999px; }
+.admin-bar-email { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 400px) { .admin-bar-inner { flex-wrap: nowrap; gap: 12px; } .admin-bar-inner a, .admin-bar-label { flex-shrink: 0; white-space: nowrap; } }
+```
+
+- 文字の大きさ・余白・角の丸みも、そのアプリのデザインの段階から選ぶ。
+- 確かめ方：ログインしていない状態で帯が出ないこと（curl で HTML に `admin-bar` がない）。ログインした状態の帯は、オーナーの画面か、テスト用の JWT で確かめる。試していないときはそう書く。
+
 ## 4. 確かめる
 
 - 本番の `https://<アプリ>.hirameita-from.tokyo/admin` を開くと、Access のログイン画面に移ること（curl なら 302 で `cloudflareaccess.com` へ）。
