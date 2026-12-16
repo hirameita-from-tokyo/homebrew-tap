@@ -4,6 +4,7 @@
 
 - どのアプリ・サイトも、管理者ページ（`/admin`）のログインはパスワードを作らず、Cloudflare Access にする（2026-12-16 オーナー「cloudflareのアクセス？のログインにしたい」）。
 - Access のアプリは、アプリごとに作らない。全部のアプリで共通の1つ「hirameita-apps-admin」（宛先 `*.hirameita-from.tokyo/admin`）を使い回す。ログインできるのは、使い回せる決まり（reusable policy）「管理者ページ」に入っている人（@hirameita-from.tokyo のメールアドレスの人など）（2026-12-16 オーナー「毎回Accessの作らないといけないの？共通化できないの？」「あくまで @hirameita-from.tokyoのメアドのある人がログインできるという統一的な仕組み」）。
+- Access のアプリを作る・直すときは、①名前を `hirameita-apps-admin` にする ②ログインの長さ（Session Duration）を初めの 24 hours から 1 month に変える ③決まり「管理者ページ」を付ける、の3つを必ず確かめる。作った直後は、名前が宛先の「*」、ログインの長さが 24 hours、決まりなしのまま保存されやすい（2026-12-16 オーナー「ああーログインの長さ変えようよ」「それも全記憶に入れといて、変えることを」）。
 - 新しいアプリが `<名前>.hirameita-from.tokyo` にあれば、Access の画面での作業は要らない。サイト側（Worker）に下の作りを入れるだけにする。
 - `*.hirameita-from.tokyo` に入らない所（会社のホームページ hirameita-from.tokyo そのもの、別のドメイン）だけは、共通のアプリに宛先を足すか、別のアプリにする。その前にオーナーに聞く（Claude が決めた）。
 - 手順はスキル `.claude/skills/cloudflare-access-admin/SKILL.md`（2026-12-16 オーナー「手順書作成しろよスキルでもなんでもいいけど」「全レポジトリにいれておけよ」）。
@@ -16,7 +17,8 @@
 | ② | Access のチームのドメイン | `green-snowflake-46c2.cloudflareaccess.com` |
 | ③ | 共通の Access のアプリ | `hirameita-apps-admin`（宛先 `*.hirameita-from.tokyo/admin`） |
 | ④ | 入れる人の決まり | 使い回せる決まり「管理者ページ」 |
-| ⑤ | aud（Application Audience タグ） | 秘密ではない。API `GET /accounts/371cc77be05cae02844fbc38df3a3b09/access/apps` で読む |
+| ⑤ | aud（Application Audience タグ） | `a03654d8b14ee7785894a81dfce93e4e7c9b812dfde59e7e91c36b032e0cc2f7`（秘密ではない。アプリの id は `61e7ace5-6b96-4673-a40d-5b31c947b3e6`。変わったかは API `GET /accounts/371cc77be05cae02844fbc38df3a3b09/access/apps` で読む） |
+| ⑥ | ログインの長さ（Session Duration） | 1 month（初めの 24 hours から変える） |
 
 ## 作り方（詳細設計）
 

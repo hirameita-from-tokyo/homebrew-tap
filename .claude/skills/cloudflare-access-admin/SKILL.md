@@ -10,6 +10,7 @@ description: ヒラメイタのアプリ・サイトの管理者ページ（/adm
 ## 1. 共通のアプリがあるかを確かめる（読むだけ）
 
 - API `GET https://api.cloudflare.com/client/v4/accounts/371cc77be05cae02844fbc38df3a3b09/access/apps` で、名前が `hirameita-apps-admin` のアプリを探し、`aud` を読む。
+- 名前が `hirameita-apps-admin`、`session_duration` が `730h`（1 month）、`policies` に「管理者ページ」があるかも確かめる。違えば 2. の「作ったあとに直す」表でオーナーに直してもらう。
 - 宛先 `*.hirameita-from.tokyo/admin` に、そのアプリの URL（`<名前>.hirameita-from.tokyo`）が入るかを確かめる。入るなら、画面の作業は要らない。3. へ進む。
 
 ## 2. 画面での作業（共通のアプリがまだないとき、宛先を足すときだけ）
@@ -30,6 +31,17 @@ Claude の鍵には Access のアプリを作る権限がないので、オー�
 | ⑩ | Application name | `hirameita-apps-admin` |
 | ⑪ | Session Duration | 1 month |
 | ⑫ | 「Create」のボタン | 押す |
+
+作った直後は、名前が宛先の「*」、Session Duration が 24 hours、決まりなしのまま保存されやすい。作ったら必ず API で読み直し、違えば次の表で直してもらう。
+
+| # | 画面の項目 | 入れるもの |
+|---|---|---|
+| ① | 開くページ | https://dash.cloudflare.com/371cc77be05cae02844fbc38df3a3b09 → Zero Trust → Access controls → Applications |
+| ② | そのアプリの「Configure」（または名前を押す） | 押す |
+| ③ | Application name | `hirameita-apps-admin` |
+| ④ | Session Duration | 1 month |
+| ⑤ | Policies | 「管理者ページ」が付いている |
+| ⑥ | 「Save」のボタン | 押す |
 
 貼る値はコードブロックでも出す（`.claude/rules/input-values-table.md`）。
 
