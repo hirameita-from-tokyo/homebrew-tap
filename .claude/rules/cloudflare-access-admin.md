@@ -7,6 +7,7 @@
 - Access のアプリを作る・直すときは、①名前を `hirameita-apps-admin` にする ②ログインの長さ（Session Duration）を初めの 24 hours から 1 month に変える ③決まり「管理者ページ」を付ける、の3つを必ず確かめる。作った直後は、名前が宛先の「*」、ログインの長さが 24 hours、決まりなしのまま保存されやすい（2026-12-16 オーナー「ああーログインの長さ変えようよ」「それも全記憶に入れといて、変えることを」）。
 - 新しいアプリが `<名前>.hirameita-from.tokyo` にあれば、Access の画面での作業は要らない。サイト側（Worker）に下の作りを入れるだけにする。
 - `*.hirameita-from.tokyo` に入らない所（会社のホームページ hirameita-from.tokyo そのもの、別のドメイン）だけは、共通のアプリに宛先を足すか、別のアプリにする。その前にオーナーに聞く（Claude が決めた）。
+- Access の画面を案内するときは、開くページ https://dash.cloudflare.com/371cc77be05cae02844fbc38df3a3b09/one/access-controls/apps と、開けないときのメニューのたどり方（https://dash.cloudflare.com → アカウント「yuki@ひらめいたフロムTOKYO」 → 左のメニューの Zero Trust → Access controls → Applications）の両方を出す。Cloudflare の画面は場所が変わりやすいので、URL はオーナーの画面か公式の資料で今も開けると確かめてから出す。`one.dash.cloudflare.com/…/access/apps` と `dash.cloudflare.com/<アカウント>/one/access/apps` はもうない（2026-12-16 オーナー「そんなURLないんだが」「ちゃんとURLどういうものか、確認して更新しろよ、前回も同じミスしてたぞ」）。
 - 手順はスキル `.claude/skills/cloudflare-access-admin/SKILL.md`（2026-12-16 オーナー「手順書作成しろよスキルでもなんでもいいけど」「全レポジトリにいれておけよ」）。
 
 ## 場所
