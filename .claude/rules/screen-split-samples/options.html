@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<title>画面を分ける方法の一覧（見本）</title>
+<style>
+:root{--bg:#fff;--fg:#333;--sub:#888;--line:#ddd;--fill:#eef1f4;--key:#2f6fdf;--dim:rgba(0,0,0,.45);--tag:#d33}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--fg);background:#fff;width:1500px}
+h1{font-size:22px;margin:0 0 4px}
+.lead{font-size:13px;color:var(--sub);margin:0 0 16px}
+.row{display:flex;gap:16px}
+.col{width:230px}
+.col h2{font-size:14px;margin:0 0 8px;min-height:40px}
+.ph{position:relative;width:230px;height:420px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.bar{height:44px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid var(--line);font-weight:bold;font-size:14px;gap:8px}
+.bar .cancel{color:var(--key);font-weight:normal}
+.bar .back{color:var(--key);font-weight:normal}
+.item{margin:10px 12px;padding:10px;border-radius:10px;background:var(--fill);font-size:13px}
+.field{margin:6px 12px;padding:10px;border-radius:10px;background:var(--fill);font-size:13px;color:var(--sub)}
+.lbl{margin:10px 12px 0;font-size:11px;color:var(--sub)}
+.save{position:absolute;left:12px;right:12px;bottom:12px;height:40px;border-radius:12px;background:var(--key);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.dim{position:absolute;inset:0;background:var(--dim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:16px 16px 0 0}
+.grab{width:36px;height:5px;border-radius:3px;background:#ccc;margin:6px auto 0}
+.tag{position:absolute;background:var(--tag);color:#fff;font-size:11px;font-weight:bold;border-radius:9px;padding:1px 6px}
+.band{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:12px;line-height:1.6}
+.band b{display:block}
+.hidden{opacity:.15}
+</style>
+<h1>画面を分ける方法の一覧（見本）</h1>
+<p class="lead">一覧の上で「作る・直す」を開いた形を、6つの方法で描き分けた絵。実際のアプリの画面ではない。赤い札は下の帯の番号。</p>
+<div class="row">
+
+<div class="col"><h2>1 全画面のモーダル</h2>
+<div class="ph">
+ <div class="bar"><span class="cancel">キャンセル</span><span>作る</span></div>
+ <div class="lbl">名前</div><div class="field">入力</div>
+ <div class="lbl">中身</div><div class="field">入力</div>
+ <div class="save">保存</div>
+ <span class="tag" style="left:8px;top:30px">1-1</span>
+ <span class="tag" style="right:8px;top:90px">1-2</span>
+</div>
+<div class="band"><b>モーダル：はい／画面遷移：なし（重ねて出す）</b>1-1 左上の「キャンセル」で閉じる。下へ引いても閉じない。<br>1-2 後ろの一覧は見えない・触れない。長い入力・何段もの作業向き。</div></div>
+
+<div class="col"><h2>2 下から出るシート（ほぼ全高）</h2>
+<div class="ph">
+ <div class="bar">一覧</div><div class="item">項目A</div>
+ <div class="dim"></div>
+ <div class="sheet" style="top:40px">
+  <div class="grab"></div>
+  <div class="bar"><span class="cancel">キャンセル</span><span>作る</span></div>
+  <div class="lbl">名前</div><div class="field">入力</div>
+  <div class="save">保存</div>
+ </div>
+ <span class="tag" style="right:8px;top:12px">2-1</span>
+ <span class="tag" style="right:96px;top:40px">2-2</span>
+</div>
+<div class="band"><b>モーダル：はい／画面遷移：なし（重ねて出す）</b>2-1 上の端に後ろの一覧が少し見える。<br>2-2 つまみ。下へ引くと閉じ、打ちかけが消えるおそれ。<b>基本は採用しない</b></div></div>
+
+<div class="col"><h2>3 同じ画面で入れ替え</h2>
+<div class="ph">
+ <div class="bar">一覧 <span class="cancel" style="margin-left:auto">キャンセル</span></div>
+ <div class="item">項目A（開いている）</div>
+ <div class="lbl">名前</div><div class="field">入力</div>
+ <div class="item hidden">項目B</div><div class="item hidden">項目C</div>
+ <div class="save">保存</div>
+ <span class="tag" style="right:8px;top:30px">3-1</span>
+ <span class="tag" style="right:8px;top:150px">3-2</span>
+</div>
+<div class="band"><b>モーダル：いいえ／画面遷移：なし</b>3-1 上の題はそのまま。<br>3-2 開いている間だけ、ほかの行を隠す。</div></div>
+
+<div class="col"><h2>4 シート半分の高さ（medium）</h2>
+<div class="ph">
+ <div class="bar">一覧</div><div class="item">項目A</div><div class="item">項目B</div>
+ <div class="dim"></div>
+ <div class="sheet" style="height:210px">
+  <div class="grab"></div>
+  <div class="lbl">名前</div><div class="field">入力</div>
+  <div class="save">決める</div>
+ </div>
+ <span class="tag" style="right:8px;top:60px">4-1</span>
+ <span class="tag" style="right:8px;top:214px">4-2</span>
+</div>
+<div class="band"><b>モーダル：はい／画面遷移：なし（重ねて出す）</b>4-1 上半分に後ろの一覧が見える。<br>4-2 短い入力・1つ選ぶだけの向き。引くと閉じる。</div></div>
+
+<div class="col"><h2>5 次の画面へ進む（push）</h2>
+<div class="ph">
+ <div class="bar"><span class="back">‹ 一覧</span><span>作る</span></div>
+ <div class="lbl">名前</div><div class="field">入力</div>
+ <div class="lbl">中身</div><div class="field">入力</div>
+ <div class="save">保存</div>
+ <span class="tag" style="left:8px;top:30px">5-1</span>
+</div>
+<div class="band"><b>モーダル：いいえ／画面遷移：あり</b>5-1 左上「‹ 一覧」か、右へなぞって前の画面に戻る。階層を下りる見せ方。</div></div>
+
+<div class="col"><h2>6 今のまま</h2>
+<div class="ph">
+ <div class="bar">一覧</div>
+ <div class="item">項目A<div class="field" style="margin:6px 0 0">名前 入力</div></div>
+ <div class="item">項目B</div><div class="item">項目C</div>
+ <div class="save">保存</div>
+ <span class="tag" style="right:8px;top:52px">6-1</span>
+</div>
+<div class="band"><b>モーダル：いいえ／画面遷移：なし</b>6-1 一覧の中でそのまま開く。分けない。</div></div>
+
+</div>
+<p class="lead" style="margin-top:14px">モーダル＝閉じるか決めるまで、後ろの画面を触れない出し方。</p>
+</html>
