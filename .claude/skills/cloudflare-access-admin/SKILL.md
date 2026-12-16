@@ -49,7 +49,7 @@ Claude の鍵には Access のアプリを作る権限がないので、オー�
 
 1. `wrangler` の設定の `vars` に `ACCESS_TEAM_DOMAIN = "green-snowflake-46c2.cloudflareaccess.com"` と `ACCESS_AUD = "<1. で読んだ aud>"` を足す。
 2. 下の関数を Worker に入れ、管理者だけのデータ・ページは `await isAdmin(request, env)` が true のときだけ返す。
-3. `/admin` は、JWT が正しければホーム（`/`）へ移す（302。ログインに成功したら自動でホームへ。2026-12-16 オーナー）。`/admin` そのものが管理の画面のサイトだけは、その画面を出す。ログアウトは `/cdn-cgi/access/logout` へのリンクにする。パスワードのログイン・パスワードの secret は消す。
+3. `/admin` は、JWT が正しければホーム（`/`）へ移す（302。ログインに成功したら自動でホームへ。2026-12-16 オーナー）。`/admin` そのものが管理の画面のサイトだけは、その画面を出す。ログアウトは `/cdn-cgi/access/logout?returnTo=https%3A%2F%2F<そのサイトのホスト>%2F` へのリンクにし、ログアウトしたらホームへ戻す（返す先は同じ Access のアカウントのアプリのドメインにする。ほかのドメインは 400 の Invalid redirect URL になる）（2026-12-16 オーナー「ログアウトしたときに、この画面に戻るのはどういうこと？これもホームに移動してほしいんだけど」「ログイン時もログアウト時も」。https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#log-out-as-a-user ）。パスワードのログイン・パスワードの secret は消す。
 
 ```ts
 // 管理者の見分け（Cloudflare Access の JWT）
@@ -107,7 +107,7 @@ export const isAdmin = async (request: Request, env: AccessEnv) => {
 ## 3.5 管理者の黒い帯を出す（管理者ページのあるアプリ・サイトだけ）
 
 - `isAdmin` が true のときだけ、どのページでも上の帯のさらに上に入れる。ログインしていない人の HTML・画面には入れない。
-- 中身：「管理者」・メールアドレス（JWT の `email`）・管理者のページへのリンク・ログアウト（`/cdn-cgi/access/logout`）。今開いている管理者のページは白い札（`is-current`）。ログアウトは左の項目との間を広く空ける（`admin-bar-logout`）。赤くはしない。メールアドレスの左に人の形のアイコン（`@hirameita-from-tokyo/icons` の `person`。JavaScript を使わない HTML では `iconSvg("person", { size: 14 })` の文字列、スマホのアプリでは `HftIcon`）を付ける（`admin-bar-user`）。
+- 中身：「管理者」・メールアドレス（JWT の `email`）・管理者のページへのリンク・ログアウト（`/cdn-cgi/access/logout?returnTo=<そのサイトのホームの URL を URL エンコードしたもの>`。ログアウトしたらホームへ戻す）。今開いている管理者のページは白い札（`is-current`）。ログアウトは左の項目との間を広く空ける（`admin-bar-logout`）。赤くはしない。メールアドレスの左に人の形のアイコン（`@hirameita-from-tokyo/icons` の `person`。JavaScript を使わない HTML では `iconSvg("person", { size: 14 })` の文字列、スマホのアプリでは `HftIcon`）を付ける（`admin-bar-user`）。
 - 見本：hirameita-from-tokyo/hirameita-from-tokyo-home の `src/admin.js` の `adminBar` と `public/styles.css` の `.admin-bar`（HTMLRewriter で `header` の先頭に入れている）。
 
 ```html
@@ -115,7 +115,7 @@ export const isAdmin = async (request: Request, env: AccessEnv) => {
   <span class="admin-bar-label">管理者</span>
   <span class="admin-bar-user">（iconSvg("person", { size: 14 }) の svg）<span class="admin-bar-email">（メールアドレス）</span></span>
   <a href="/admin" class="is-current" aria-current="page">管理</a>
-  <a href="/cdn-cgi/access/logout" class="admin-bar-logout">ログアウト</a>
+  <a href="/cdn-cgi/access/logout?returnTo=https%3A%2F%2F（サイトのホスト）%2F" class="admin-bar-logout">ログアウト</a>
 </div></div>
 ```
 
