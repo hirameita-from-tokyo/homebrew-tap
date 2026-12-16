@@ -49,7 +49,7 @@ Claude の鍵には Access のアプリを作る権限がないので、オー�
 
 1. `wrangler` の設定の `vars` に `ACCESS_TEAM_DOMAIN = "green-snowflake-46c2.cloudflareaccess.com"` と `ACCESS_AUD = "<1. で読んだ aud>"` を足す。
 2. 下の関数を Worker に入れ、管理者だけのデータ・ページは `await isAdmin(request, env)` が true のときだけ返す。
-3. `/admin` はログイン中かを出し、ログアウトは `/cdn-cgi/access/logout` へのリンクにする。パスワードのログイン・パスワードの secret は消す。
+3. `/admin` は、JWT が正しければホーム（`/`）へ移す（302。ログインに成功したら自動でホームへ。2026-12-16 オーナー）。`/admin` そのものが管理の画面のサイトだけは、その画面を出す。ログアウトは `/cdn-cgi/access/logout` へのリンクにする。パスワードのログイン・パスワードの secret は消す。
 
 ```ts
 // 管理者の見分け（Cloudflare Access の JWT）
@@ -107,13 +107,13 @@ export const isAdmin = async (request: Request, env: AccessEnv) => {
 ## 3.5 管理者の黒い帯を出す（管理者ページのあるアプリ・サイトだけ）
 
 - `isAdmin` が true のときだけ、どのページでも上の帯のさらに上に入れる。ログインしていない人の HTML・画面には入れない。
-- 中身：「管理者」・メールアドレス（JWT の `email`）・管理者のページへのリンク・ログアウト（`/cdn-cgi/access/logout`）。今開いている管理者のページは白い札（`is-current`）。ログアウトは赤くし、左の項目との間を広く空ける（`admin-bar-logout`）。
+- 中身：「管理者」・メールアドレス（JWT の `email`）・管理者のページへのリンク・ログアウト（`/cdn-cgi/access/logout`）。今開いている管理者のページは白い札（`is-current`）。ログアウトは左の項目との間を広く空ける（`admin-bar-logout`）。赤くはしない。メールアドレスの左に人の形のアイコン（`@hirameita-from-tokyo/icons` の `person`。JavaScript を使わない HTML では `iconSvg("person", { size: 14 })` の文字列、スマホのアプリでは `HftIcon`）を付ける（`admin-bar-user`）。
 - 見本：hirameita-from-tokyo/hirameita-from-tokyo-home の `src/admin.js` の `adminBar` と `public/styles.css` の `.admin-bar`（HTMLRewriter で `header` の先頭に入れている）。
 
 ```html
 <div class="admin-bar"><div class="admin-bar-inner">
   <span class="admin-bar-label">管理者</span>
-  <span class="admin-bar-email">（メールアドレス）</span>
+  <span class="admin-bar-user">（iconSvg("person", { size: 14 }) の svg）<span class="admin-bar-email">（メールアドレス）</span></span>
   <a href="/admin" class="is-current" aria-current="page">管理</a>
   <a href="/cdn-cgi/access/logout" class="admin-bar-logout">ログアウト</a>
 </div></div>
@@ -125,10 +125,12 @@ export const isAdmin = async (request: Request, env: AccessEnv) => {
 .admin-bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 16px; padding: 6px 16px; }
 .admin-bar-label { margin-right: auto; font-weight: 900; letter-spacing: 0.1em; }
 .admin-bar a { color: inherit; font-weight: 700; }
-.admin-bar a.admin-bar-logout { color: var(--color-red); margin-left: 16px; } /* ログアウトは赤く、左との間を広く。赤は暗い地で読める明るさの段階を使う */
+.admin-bar a.admin-bar-logout { margin-left: 16px; } /* ログアウトは左との間を広く。色はほかのリンクと同じ（赤くしない） */
+.admin-bar-user { display: inline-flex; align-items: center; gap: 4px; min-width: 14px; } /* 狭い幅でメールが消えてもアイコンは残す */
+.admin-bar-user svg { flex-shrink: 0; }
 .admin-bar a.is-current { padding: 1px 10px; background: var(--color-surface); color: var(--color-ink); text-decoration: none; border-radius: 999px; }
 .admin-bar-email { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 400px) { .admin-bar-inner { flex-wrap: nowrap; gap: 12px; } .admin-bar-inner a, .admin-bar-label { flex-shrink: 0; white-space: nowrap; } }
+@media (max-width: 400px) { .admin-bar-inner { flex-wrap: nowrap; gap: 8px; } .admin-bar-email { display: none; } .admin-bar-inner a, .admin-bar-label { flex-shrink: 0; white-space: nowrap; } }
 ```
 
 - 文字の大きさ・余白・角の丸みも、そのアプリのデザインの段階から選ぶ。
