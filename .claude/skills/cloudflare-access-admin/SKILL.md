@@ -15,12 +15,12 @@ description: ヒラメイタのアプリ・サイトの管理者ページ（/adm
 
 ## 2. 画面での作業（共通のアプリがまだないとき、宛先を足すときだけ）
 
-Claude の鍵には Access のアプリを作る権限がないので、オーナーに画面で頼む。公式の手順：https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/ 。古い URL（one.dash.cloudflare.com/…/access/apps）は今はない。
+Claude の鍵には Access のアプリを作る権限がないので、オーナーに画面で頼む。公式の手順：https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/ 。開くページは https://dash.cloudflare.com/371cc77be05cae02844fbc38df3a3b09/one/access-controls/apps（2026-12-16 オーナーの画面で開けると確かめた）。`one.dash.cloudflare.com/…/access/apps` と `dash.cloudflare.com/<アカウント>/one/access/apps` はもうない。Cloudflare の画面は場所が変わりやすいので、URL は確かめてから出し、メニューのたどり方も必ず添える。
 
 | # | 画面の項目 | 入れるもの |
 |---|---|---|
-| ① | 開くページ | https://dash.cloudflare.com/371cc77be05cae02844fbc38df3a3b09 |
-| ② | 左のメニュー | Zero Trust → Access controls → Applications |
+| ① | 開くページ | https://dash.cloudflare.com/371cc77be05cae02844fbc38df3a3b09/one/access-controls/apps |
+| ② | 開けないときのたどり方 | https://dash.cloudflare.com → アカウント「yuki@ひらめいたフロムTOKYO」 → 左のメニューの Zero Trust → Access controls → Applications |
 | ③ | 「Create new application」のボタン | 押す |
 | ④ | 種類 | Self-hosted and private の Public DNS →「Continue with Self-hosted …」 |
 | ⑤ | 「Add public hostname」の Subdomain | `*` |
@@ -36,7 +36,7 @@ Claude の鍵には Access のアプリを作る権限がないので、オー�
 
 | # | 画面の項目 | 入れるもの |
 |---|---|---|
-| ① | 開くページ | https://dash.cloudflare.com/371cc77be05cae02844fbc38df3a3b09 → Zero Trust → Access controls → Applications |
+| ① | 開くページ | https://dash.cloudflare.com/371cc77be05cae02844fbc38df3a3b09/one/access-controls/apps（開けないときは https://dash.cloudflare.com → アカウント「yuki@ひらめいたフロムTOKYO」 → 左のメニューの Zero Trust → Access controls → Applications） |
 | ② | そのアプリの「Configure」（または名前を押す） | 押す |
 | ③ | Application name | `hirameita-apps-admin` |
 | ④ | Session Duration | 1 month |
