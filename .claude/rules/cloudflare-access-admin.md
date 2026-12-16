@@ -1,0 +1,45 @@
+# 管理者ページは、全部のアプリで共通の Cloudflare Access 1つで守る
+
+記憶：全記憶
+
+- どのアプリ・サイトも、管理者ページ（`/admin`）のログインはパスワードを作らず、Cloudflare Access にする（2026-12-16 オーナー「cloudflareのアクセス？のログインにしたい」）。
+- Access のアプリは、アプリごとに作らない。全部のアプリで共通の1つ「hirameita-apps-admin」（宛先 `*.hirameita-from.tokyo/admin`）を使い回す。ログインできるのは、使い回せる決まり（reusable policy）「管理者ページ」に入っている人（@hirameita-from.tokyo のメールアドレスの人など）（2026-12-16 オーナー「毎回Accessの作らないといけないの？共通化できないの？」「あくまで @hirameita-from.tokyoのメアドのある人がログインできるという統一的な仕組み」）。
+- 新しいアプリが `<名前>.hirameita-from.tokyo` にあれば、Access の画面での作業は要らない。サイト側（Worker）に下の作りを入れるだけにする。
+- `*.hirameita-from.tokyo` に入らない所（会社のホームページ hirameita-from.tokyo そのもの、別のドメイン）だけは、共通のアプリに宛先を足すか、別のアプリにする。その前にオーナーに聞く（Claude が決めた）。
+- 手順はスキル `.claude/skills/cloudflare-access-admin/SKILL.md`（2026-12-16 オーナー「手順書作成しろよスキルでもなんでもいいけど」「全レポジトリにいれておけよ」）。
+
+## 場所
+
+| # | 何 | 値 |
+|---|---|---|
+| ① | Cloudflare のアカウント | acct_yuki@ひらめいたフロムTOKYO（`371cc77be05cae02844fbc38df3a3b09`） |
+| ② | Access のチームのドメイン | `green-snowflake-46c2.cloudflareaccess.com` |
+| ③ | 共通の Access のアプリ | `hirameita-apps-admin`（宛先 `*.hirameita-from.tokyo/admin`） |
+| ④ | 入れる人の決まり | 使い回せる決まり「管理者ページ」 |
+| ⑤ | aud（Application Audience タグ） | 秘密ではない。API `GET /accounts/371cc77be05cae02844fbc38df3a3b09/access/apps` で読む |
+
+## 作り方（詳細設計）
+
+| # | 作り |
+|---|---|
+| A-1 | Worker は、どのページでも `Cf-Access-Jwt-Assertion` のヘッダー（なければ `CF_Authorization` のクッキー）の JWT を確かめて、管理者かを見分ける。署名を `https://<チームのドメイン>/cdn-cgi/access/certs` の公開鍵で確かめ、`aud`・`iss`・`exp` も確かめる（https://developers.cloudflare.com/cloudflare-one/identity/authorization-cookie/validating-json/ ）。ヘッダーがあるだけで管理者と見なさない |
+| A-2 | `ACCESS_TEAM_DOMAIN` と `ACCESS_AUD` は wrangler の `vars` に置く（秘密ではない） |
+| A-3 | `/admin` は Access が守るので、Worker の `/admin` はログイン中かを出すだけにする。ログアウトは `/cdn-cgi/access/logout` へのリンクにする |
+| A-4 | 管理者のパスワード・パスワードのハッシュの secret は作らない |
+
+## いつ使うか
+
+- 管理者ページ・管理者のログインを作る・直すとき。新しいアプリをテンプレートから作り、管理者ページが要るとき。
+- オーナーが「管理者」「admin」「Access」「管理画面」のログインのことを言ったとき。
+- 使わないとき：一般の利用者のログイン（Apple・Google・パスキー。`.claude/rules/login-setup-ready.md`）。
+
+## 守らせ方
+
+- このリポジトリには hook の仕組みがないので、hook・テストは入れていない。このルールとスキル、プロジェクトの記憶で思い出させる（テンプレートのリポジトリでは `.claude/hooks/cloudflare-access-admin.mjs` と `test/cloudflare-access-admin.test.mjs` が確かめる）。
+- 本当に共通のアプリを使ったか、Worker が JWT を確かめているかは、機械では見分けきれない。このルールとスキル、プロジェクトの記憶で思い出させる。
+- Claude のクラウドの鍵では Access のアプリを読めるが、作る・変えることはできない。画面での作業が要るときは、スキルの表でオーナーに頼む。
+- プロジェクトのクラウドのスレッドでは、リポジトリの hook は動かない。テストは動く。
+
+## 理由
+
+2026-12-16、あるアプリの管理者ページを Access にしたとき、Access のアプリの作り方がどこにも書かれておらず、何度も同じ画面の作業をオーナーにしてもらっていた。アプリごとに Access のアプリを作ると、アプリが増えるたびに同じ作業が要り、入れる人の決まりもばらばらになるため。
