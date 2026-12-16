@@ -108,6 +108,7 @@ export const isAdmin = async (request: Request, env: AccessEnv) => {
 
 - `isAdmin` が true のときだけ、どのページでも上の帯のさらに上に入れる。ログインしていない人の HTML・画面には入れない。
 - 中身：「管理者」・メールアドレス（JWT の `email`）・管理者のページへのリンク・ログアウト（`/cdn-cgi/access/logout?returnTo=<そのサイトのホームの URL を URL エンコードしたもの>`。ログアウトしたらホームへ戻す）。今開いている管理者のページは白い札（`is-current`）。ログアウトは左の項目との間を広く空ける（`admin-bar-logout`）。赤くはしない。メールアドレスの左に人の形のアイコン（`@hirameita-from-tokyo/icons` の `person`。JavaScript を使わない HTML では `iconSvg("person", { size: 14 })` の文字列、スマホのアプリでは `HftIcon`）を付ける（`admin-bar-user`）。
+- 大きさはホームページの帯をそのまま踏襲する：文字 0.8rem（12.8px）・行の高さ 1.8・上下 6px・左右 16px で、帯の高さは約 35px（今のページの白い札があるときは約 37px）。人のアイコンは 14px、アイコンとメールの間は 4px、項目どうしの間は 16px、ログアウトの左はさらに 16px。スマホのアプリでは行の高さが詰まるので、上下の余白を 8px にして同じ約 35px にする（見本：hirameita-from-tokyo/setsumei の `mobile/src/AdminBar.tsx`）。作ったら、ホームページと並べて帯の高さを測る（Playwright で `getBoundingClientRect().height`）（2026-12-16 オーナー「黒い帯がHPと違って大きすぎない？」「踏襲できていない？テンプレも正しくなっていない？」）。
 - 見本：hirameita-from-tokyo/hirameita-from-tokyo-home の `src/admin.js` の `adminBar` と `public/styles.css` の `.admin-bar`（HTMLRewriter で `header` の先頭に入れている）。
 
 ```html
@@ -121,7 +122,7 @@ export const isAdmin = async (request: Request, env: AccessEnv) => {
 
 ```css
 /* 色は段階の変数だけを使う（例：--color-ink が一番濃い文字の色、--color-surface が面の色） */
-.admin-bar { background: var(--color-ink); color: var(--color-surface); }
+.admin-bar { background: var(--color-ink); color: var(--color-surface); font-size: 0.8rem; line-height: 1.8; } /* 帯の高さは約 35px（ホームページと同じ） */
 .admin-bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 16px; padding: 6px 16px; }
 .admin-bar-label { margin-right: auto; font-weight: 900; letter-spacing: 0.1em; }
 .admin-bar a { color: inherit; font-weight: 700; }
