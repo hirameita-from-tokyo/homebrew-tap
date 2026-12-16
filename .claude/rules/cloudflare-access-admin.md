@@ -8,6 +8,7 @@
 - 新しいアプリが `<名前>.hirameita-from.tokyo` にあれば、Access の画面での作業は要らない。サイト側（Worker）に下の作りを入れるだけにする。
 - `*.hirameita-from.tokyo` に入らない所（会社のホームページ hirameita-from.tokyo そのもの、別のドメイン）だけは、共通のアプリに宛先を足すか、別のアプリにする。その前にオーナーに聞く（Claude が決めた）。
 - Access の画面を案内するときは、開くページ https://dash.cloudflare.com/371cc77be05cae02844fbc38df3a3b09/one/access-controls/apps と、開けないときのメニューのたどり方（https://dash.cloudflare.com → アカウント「yuki@ひらめいたフロムTOKYO」 → 左のメニューの Zero Trust → Access controls → Applications）の両方を出す。Cloudflare の画面は場所が変わりやすいので、URL はオーナーの画面か公式の資料で今も開けると確かめてから出す。`one.dash.cloudflare.com/…/access/apps` と `dash.cloudflare.com/<アカウント>/one/access/apps` はもうない（2026-12-16 オーナー「そんなURLないんだが」「ちゃんとURLどういうものか、確認して更新しろよ、前回も同じミスしてたぞ」）。
+- 管理者ページのあるアプリ・サイトは、Access で管理者としてログインしている間、どのページでも画面の一番上（上の帯のさらに上）に黒い帯を出す。帯には「管理者」・ログイン中のメールアドレス・管理者のページへのリンク・ログアウトを並べ、今開いている管理者のページは帯の中で白い札にする。ログアウトは赤くし、左の項目との間をほかより広く空ける（押し間違えないため。2026-12-16 オーナー「ログアウトは赤くしてその左とはもうすこし間開けておいた方がいいね」）。ログインしていない人には出さない。見本は会社のホームページ（hirameita-from-tokyo/hirameita-from-tokyo-home の `src/admin.js` の `adminBar` と `public/styles.css` の `.admin-bar`）（2026-12-16 オーナー「ログイン中は、HPと同じで上に黒い帯出しておける？」「これも全記憶 + テンプレに入れておくことできる？」「管理者ログインがあるやつはね」）。
 - 手順はスキル `.claude/skills/cloudflare-access-admin/SKILL.md`（2026-12-16 オーナー「手順書作成しろよスキルでもなんでもいいけど」「全レポジトリにいれておけよ」）。
 
 ## 場所
@@ -29,6 +30,7 @@
 | A-2 | `ACCESS_TEAM_DOMAIN` と `ACCESS_AUD` は wrangler の `vars` に置く（秘密ではない） |
 | A-3 | `/admin` は Access が守るので、Worker の `/admin` はログイン中かを出すだけにする。ログアウトは `/cdn-cgi/access/logout` へのリンクにする |
 | A-4 | 管理者のパスワード・パスワードのハッシュの secret は作らない |
+| A-5 | 管理者の黒い帯は、A-1 で管理者と確かめられたときだけ、サーバーで HTML に入れる（ウェブ）か、管理者かを返す API の答えで画面の一番上に出す（アプリ）。色はデザインの段階の一番濃い文字の色（地）と面の色（文字）を使い、数字で書かない（`.claude/rules/design.md`）。スマホの幅では1行に収め、メールアドレスは縮めて「…」にする |
 
 ## いつ使うか
 
