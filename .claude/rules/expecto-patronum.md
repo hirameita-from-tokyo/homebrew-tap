@@ -17,7 +17,7 @@
 
 | # | 観点 | 照らす決まり（今ある全記憶の決まり。合格の基準を新しく作ったものではない） |
 |---|---|---|
-| p1 | 使いやすさと画面 | design・component-look-patterns・no-toggle・text-box・input-font-size・input-cursor-color・fewer-steps・danger-button-apart・keyboard-dismiss・pull-to-refresh・no-emoji・no-blur-top・account-mark・keep-layout-balance |
+| p1 | 使いやすさと画面 | design・component-look-patterns・no-toggle・text-box・input-font-size・input-cursor-color・fewer-steps・danger-button-apart・keyboard-dismiss・pull-to-refresh・no-emoji・no-blur-top・account-mark・keep-layout-balance・no-double-tap-zoom |
 | p2 | セキュリティとプライバシー | passkey-security・passkey-rp-id・cloudflare-access-admin・legal-rules・api-usage |
 | p3 | 設計・コード・テスト（コンポーネント化とリファクタリングを含む。2026-12-25 オーナー「コンポーネント化とかリファクタとかも入ってる？」） | refactor-check・update-only-changed・keep-shared-parts・architecture-references・old-version-compat・feature-list-in-readme・version-device-matrix・decided-by |
 | p4 | 速さ・電池・安定性 | performance・heat-check・crash-reproduce・d1-write-budget |
